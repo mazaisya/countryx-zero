@@ -1,11 +1,11 @@
 {
-  "name": "SuperApp Country X (Demo)",
-  "short_name": "SuperApp X",
+  "name": "Telco App (Demo)",
+  "short_name": "Telco",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#FBF5F0",
-  "theme_color": "#C2410C",
+  "theme_color": "#FCEDE3",
   "icons": [
     {
       "src": "icon.svg",
