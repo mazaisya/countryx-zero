@@ -1,0 +1,5 @@
+{
+  "launched": false,
+  "color": "#C2410C",
+  "modules": { "food": true, "shop": true, "deals": true, "mobile": true, "bills": true, "services": true }
+}

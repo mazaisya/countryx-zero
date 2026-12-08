@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#C2410C">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>SuperApp Demo · Country X</title>
+<meta name="claude:search" content="Interactive phone mock-up of an everyday telco super app for a sample market, in dark orange: wallet, QR pay, local food delivery, shop, deals and points, prepaid data, prepaid electricity credit, money received from family abroad and giving. Sample flows with fake US dollars, Tetum greetings and a presenter console for brand colour and launch.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Dark orange everyday app: one brand colour, sunny deals accent, warm sand canvas. Phone-first shell, framed on desktop. */
+  --brand: #C2410C;
+  --brand-deep: color-mix(in srgb, var(--brand) 62%, #2A0D02);
+  --brand-soft: color-mix(in srgb, var(--brand) 9%, #FFFFFF);
+  --brand-mid: color-mix(in srgb, var(--brand) 22%, #FFFFFF);
+  --accent: #FFD23F;
+  --ink: #24140C;
+  --ink-2: #5F4A3C;
+  --muted: #8F7A6C;
+  --bg: #FBF5F0;
+  --card: #FFFFFF;
+  --line: #F0E4DA;
+  --ok: #138A5B;
+  --font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--card); font-family: var(--font); color: var(--ink); display: flex; justify-content: center; align-items: center; -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; padding: 0; text-align: inherit; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--brand-mid); outline-offset: 2px; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { text-wrap: balance; letter-spacing: -0.02em; }
+.num { font-variant-numeric: tabular-nums; }
+
+.device { position: relative; width: 100%; height: 100%; background: var(--bg); overflow: hidden; display: flex; flex-direction: column; }
+.statusbar { display: none; }
+@media (max-width: 559px), (max-height: 719px) { .device { position: fixed; inset: 0; width: auto; height: auto; } }
+@media (min-width: 560px) and (min-height: 720px) {
+  body { background: #EEDFD2; }
+  .device { width: 400px; height: min(866px, calc(100% - 40px)); border-radius: 50px; border: 11px solid #1A0C04; box-shadow: 0 40px 90px rgba(80, 30, 4, 0.28); }
+  .statusbar { display: flex; position: absolute; top: 0; left: 0; right: 0; height: 44px; padding: 14px 26px 0; justify-content: space-between; font-size: 14px; font-weight: 700; z-index: 40; color: #fff; pointer-events: none; mix-blend-mode: difference; }
+  .island { position: absolute; top: 10px; left: 50%; width: 110px; height: 30px; margin-left: -55px; background: #1A0C04; border-radius: 20px; z-index: 41; }
+  .hero, .pagehead, .success, .day0 { padding-top: 48px !important; }
+}
+.screen { flex: 1; overflow-y: auto; overflow-x: hidden; padding-bottom: 100px; scrollbar-width: none; }
+.screen::-webkit-scrollbar { display: none; }
+.screen.sub { padding-bottom: 120px; }
+
+/* Home header */
+.hero { background: radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--brand) 70%, #FF9A3D) 0%, var(--brand) 45%, var(--brand-deep) 100%); color: #fff; padding: calc(16px + env(safe-area-inset-top)) 16px 20px; }
+.topbar { display: flex; align-items: center; gap: 10px; }
+.loc { flex: 1; min-width: 0; }
+.loc small { display: block; font-size: 11px; opacity: 0.75; font-weight: 600; }
+.loc b { font-size: 15px; display: inline-flex; align-items: center; gap: 4px; }
+.iconbtn { width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,0.16); display: grid; place-items: center; position: relative; }
+.dotbadge { position: absolute; top: 8px; right: 9px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); border: 2px solid var(--brand); }
+.avatar { width: 38px; height: 38px; border-radius: 50%; background: #fff; color: var(--brand); display: grid; place-items: center; font-weight: 800; }
+.search { margin-top: 14px; display: flex; align-items: center; gap: 10px; background: #fff; color: var(--muted); border-radius: 14px; padding: 12px 14px; font-size: 14px; font-weight: 500; width: 100%; }
+.walletcard { margin-top: 14px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.18); border-radius: 20px; padding: 14px; }
+.wc-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.wc-top small { font-size: 12px; opacity: 0.8; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+.wc-bal { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; margin-top: 2px; display: flex; align-items: center; gap: 8px; }
+.ptspill { background: #fff; color: var(--brand); font-size: 12px; font-weight: 800; padding: 6px 10px; border-radius: 999px; display: inline-flex; align-items: center; gap: 5px; }
+.wc-actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 14px; }
+.wca { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700; text-align: center; }
+.wca i { width: 44px; height: 44px; border-radius: 14px; background: #fff; color: var(--brand); display: grid; place-items: center; }
+
+/* Blocks */
+.section { padding: 20px 16px 0; }
+.shead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.shead h2 { font-size: 17px; font-weight: 800; }
+.link { color: var(--brand); font-weight: 700; font-size: 13px; }
+.services { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px 6px; background: var(--card); border-radius: 22px; padding: 16px 8px; box-shadow: 0 1px 0 var(--line); }
+.svc { display: flex; flex-direction: column; align-items: center; gap: 7px; font-size: 12px; font-weight: 700; text-align: center; color: var(--ink-2); }
+.svc i { width: 54px; height: 54px; border-radius: 17px; display: grid; place-items: center; font-style: normal; font-size: 26px; position: relative; }
+.svc .tag { position: absolute; top: -6px; right: -8px; background: var(--accent); color: #3A2200; font-size: 9px; font-weight: 800; padding: 2px 5px; border-radius: 6px; }
+.hscroll { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 16px; margin: 0 -16px; padding: 0 16px 4px; scrollbar-width: none; }
+.hscroll::after { content: ""; flex: 0 0 4px; }
+.hscroll::-webkit-scrollbar { display: none; }
+.banner { scroll-snap-align: start; flex: 0 0 86%; border-radius: 20px; padding: 16px; color: #fff; min-height: 128px; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; text-align: left; }
+.banner .big { position: absolute; right: 8px; top: 8px; width: 112px; height: 112px; border-radius: 50%; background: rgba(255,255,255,0.16); display: grid; place-items: center; }
+.banner .big svg { filter: drop-shadow(0 6px 10px rgba(0,0,0,.18)); }
+.banner small { font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.85; }
+.banner h3 { font-size: 19px; font-weight: 800; max-width: 62%; }
+.banner p { font-size: 12.5px; opacity: 0.9; max-width: 60%; }
+.mcard { flex: 0 0 168px; scroll-snap-align: start; background: var(--card); border-radius: 18px; overflow: hidden; text-align: left; box-shadow: 0 1px 0 var(--line); }
+.mcard .pic, .mrow .pic { display: grid; place-items: center; font-size: 46px; position: relative; }
+.mcard .pic { height: 96px; }
+.mcard .body { padding: 10px 12px 12px; }
+.mcard b, .mrow b { font-size: 14px; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.meta { font-size: 12px; color: var(--muted); font-weight: 600; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-top: 3px; }
+.star { color: #E59A00; }
+.closed { position: absolute; inset: 0; background: rgba(22, 10, 3, 0.55); color: #fff; font-size: 12px; font-weight: 800; display: grid; place-items: center; }
+.promo-pill { position: absolute; left: 8px; bottom: 8px; background: var(--brand); color: #fff; font-size: 10.5px; font-weight: 800; padding: 3px 7px; border-radius: 7px; }
+.card { background: var(--card); border-radius: 20px; padding: 16px; box-shadow: 0 1px 0 var(--line); }
+.plan { display: flex; gap: 14px; align-items: center; }
+.ring { width: 64px; height: 64px; flex: none; }
+.plan .info { flex: 1; min-width: 0; }
+.plan h3 { font-size: 19px; font-weight: 800; }
+.small { font-size: 12px; color: var(--muted); font-weight: 600; }
+.btn { background: var(--brand); color: #fff; font-weight: 800; border-radius: 14px; padding: 12px 16px; font-size: 14px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.btn.block { width: 100%; padding: 16px; font-size: 16px; border-radius: 16px; }
+.btn.soft { background: var(--brand-soft); color: var(--brand); }
+.btn.sm { padding: 9px 13px; font-size: 13px; border-radius: 12px; }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.row { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); width: 100%; text-align: left; }
+.row:last-child { border-bottom: 0; }
+.ic { width: 42px; height: 42px; border-radius: 13px; background: var(--brand-soft); color: var(--brand); display: grid; place-items: center; flex: none; font-size: 20px; }
+.grow { flex: 1; min-width: 0; }
+.grow b { display: block; font-size: 14px; }
+.grow span { font-size: 12px; color: var(--muted); font-weight: 500; }
+.amt { font-weight: 800; font-size: 14px; white-space: nowrap; }
+.amt.pos { color: var(--ok); }
+.foot { font-size: 11px; color: var(--muted); text-align: center; padding: 20px 16px 0; line-height: 1.6; }
+
+/* Tab bar */
+.tabbar { position: absolute; left: 0; right: 0; bottom: 0; background: rgba(255,255,255,0.97); backdrop-filter: blur(12px); border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(5, 1fr); padding: 8px 4px calc(12px + env(safe-area-inset-bottom)); z-index: 10; }
+.tab { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; font-weight: 700; color: #A8968A; position: relative; }
+.tab.on { color: var(--brand); }
+.tab.scan i { width: 56px; height: 56px; border-radius: 50%; background: var(--brand); color: #fff; display: grid; place-items: center; margin-top: -28px; border: 4px solid #fff; box-shadow: 0 8px 18px color-mix(in srgb, var(--brand) 40%, transparent); }
+.badge { position: absolute; top: -5px; left: 50%; margin-left: 4px; background: var(--brand); color: #fff; font-size: 10px; font-weight: 800; min-width: 18px; height: 18px; border-radius: 9px; display: grid; place-items: center; padding: 0 5px; border: 2px solid #fff; }
+
+/* Page head */
+.pagehead { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 94%, transparent); backdrop-filter: blur(10px); display: flex; align-items: center; gap: 10px; padding: calc(12px + env(safe-area-inset-top)) 14px 10px; }
+.pagehead h1 { font-size: 20px; font-weight: 800; flex: 1; }
+.back { width: 38px; height: 38px; border-radius: 50%; background: var(--card); display: grid; place-items: center; box-shadow: 0 1px 0 var(--line); }
+.pad { padding: 4px 16px 0; display: flex; flex-direction: column; gap: 12px; }
+.chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; scroll-padding-inline: 16px; margin: 0 -16px; padding: 0 16px; }
+.chips::-webkit-scrollbar { display: none; }
+.chip { flex: none; padding: 8px 14px; border-radius: 999px; background: var(--card); font-weight: 700; font-size: 13px; color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line); }
+.chip.on { background: var(--ink); color: #fff; box-shadow: none; }
+.mrow { display: flex; gap: 12px; align-items: center; background: var(--card); border-radius: 18px; padding: 10px; box-shadow: 0 1px 0 var(--line); width: 100%; text-align: left; }
+.mrow .pic { width: 84px; height: 84px; border-radius: 14px; font-size: 40px; flex: none; overflow: hidden; }
+.merchant-hero { height: 170px; display: grid; place-items: center; font-size: 84px; position: relative; }
+.merchant-hero .back { position: absolute; left: 14px; top: calc(14px + env(safe-area-inset-top)); }
+.minfo { background: var(--card); border-radius: 22px 22px 0 0; margin-top: -20px; position: relative; padding: 18px 16px 6px; }
+.minfo h1 { font-size: 22px; font-weight: 800; }
+.notice { background: #FFF4DE; color: #6B4400; border-radius: 14px; padding: 10px 12px; font-size: 13px; font-weight: 600; display: flex; gap: 8px; align-items: center; }
+.item { display: flex; gap: 12px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.item:last-child { border-bottom: 0; }
+.item .pic { width: 70px; height: 70px; border-radius: 14px; display: grid; place-items: center; font-size: 34px; flex: none; }
+.item b { font-size: 14px; display: block; }
+.item p { font-size: 12px; color: var(--muted); margin: 2px 0 6px; }
+.price { font-weight: 800; font-size: 15px; }
+.add { width: 34px; height: 34px; border-radius: 11px; background: var(--brand); color: #fff; display: grid; place-items: center; flex: none; }
+.qty { display: flex; align-items: center; gap: 8px; background: var(--brand-soft); border-radius: 11px; padding: 3px; }
+.qty button { width: 28px; height: 28px; border-radius: 9px; background: #fff; color: var(--brand); font-weight: 800; font-size: 17px; display: grid; place-items: center; }
+.qty b { min-width: 14px; text-align: center; font-size: 14px; }
+.cartbar { position: absolute; left: 14px; right: 14px; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 12; background: var(--brand); color: #fff; border-radius: 18px; padding: 14px 16px; display: flex; align-items: center; gap: 10px; font-weight: 800; box-shadow: 0 12px 26px color-mix(in srgb, var(--brand) 40%, transparent); animation: up .25s ease; }
+.cartbar .n { background: rgba(255,255,255,0.22); border-radius: 9px; padding: 3px 8px; font-size: 13px; }
+.products { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.product { background: var(--card); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 1px 0 var(--line); }
+.product .pic { height: 120px; display: grid; place-items: center; font-size: 54px; position: relative; }
+.product .body { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 3px; flex: 1; }
+.product b { font-size: 13px; line-height: 1.3; }
+.product .buy { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 6px; }
+.dtag { font-size: 10.5px; font-weight: 700; color: var(--ink-2); background: var(--bg); padding: 2px 6px; border-radius: 6px; align-self: flex-start; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label { font-size: 13px; font-weight: 700; color: var(--ink-2); }
+.field input { font: inherit; font-size: 16px; padding: 13px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+.stepper { display: flex; align-items: center; gap: 14px; }
+.stepper button { width: 40px; height: 40px; border-radius: 13px; background: var(--brand-soft); color: var(--brand); font-size: 22px; font-weight: 800; }
+.stepper b { font-size: 22px; min-width: 24px; text-align: center; }
+.sum { display: flex; justify-content: space-between; font-size: 14px; padding: 5px 0; color: var(--ink-2); }
+.sum span:last-child { color: var(--ink); font-weight: 600; }
+.sum.total { font-weight: 800; font-size: 16px; border-top: 1px dashed var(--line); padding-top: 12px; margin-top: 6px; color: var(--ink); }
+.deal { display: flex; border-radius: 18px; overflow: hidden; background: var(--card); box-shadow: 0 1px 0 var(--line); }
+.deal .l { width: 92px; display: grid; place-items: center; font-size: 38px; flex: none; position: relative; }
+.deal .l::after { content: ""; position: absolute; right: -7px; top: 50%; width: 14px; height: 14px; margin-top: -7px; border-radius: 50%; background: var(--bg); }
+.deal .r { flex: 1; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; border-left: 2px dashed var(--line); }
+.deal .r b { font-size: 14px; }
+.deal .r .act { display: flex; justify-content: space-between; align-items: center; margin-top: 4px; }
+
+/* Scan */
+.viewfinder { position: relative; height: 300px; border-radius: 26px; background: radial-gradient(circle at 50% 40%, #3D1E0C, #140802); overflow: hidden; display: grid; place-items: center; }
+.frame { width: 200px; height: 200px; position: relative; }
+.frame span { position: absolute; width: 40px; height: 40px; border: 4px solid #fff; }
+.frame span:nth-child(1) { top: 0; left: 0; border-right: 0; border-bottom: 0; border-radius: 14px 0 0 0; }
+.frame span:nth-child(2) { top: 0; right: 0; border-left: 0; border-bottom: 0; border-radius: 0 14px 0 0; }
+.frame span:nth-child(3) { bottom: 0; left: 0; border-right: 0; border-top: 0; border-radius: 0 0 0 14px; }
+.frame span:nth-child(4) { bottom: 0; right: 0; border-left: 0; border-top: 0; border-radius: 0 0 14px 0; }
+.scanline { position: absolute; left: 14px; right: 14px; height: 3px; border-radius: 2px; background: #FF9A3D; box-shadow: 0 0 18px #FF9A3D; top: 16px; animation: scan 1.8s ease-in-out infinite alternate; }
+@keyframes scan { to { top: 180px; } }
+.viewfinder p { position: absolute; bottom: 16px; color: rgba(255,255,255,0.85); font-size: 13px; font-weight: 600; }
+.keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.keypad button { height: 56px; border-radius: 16px; background: var(--card); font-size: 22px; font-weight: 700; box-shadow: 0 1px 0 var(--line); text-align: center; }
+.bigamt { font-size: 46px; font-weight: 800; text-align: center; letter-spacing: -0.03em; }
+
+/* Overlays */
+.scrim { position: absolute; inset: 0; background: rgba(30, 12, 2, 0.5); z-index: 30; display: flex; align-items: flex-end; animation: fade .2s ease; }
+.sheet { width: 100%; background: var(--card); border-radius: 28px 28px 0 0; padding: 10px 18px calc(22px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 14px; max-height: 90%; overflow-y: auto; animation: up .28s cubic-bezier(.2,.9,.3,1); }
+.grab { width: 40px; height: 5px; border-radius: 3px; background: var(--line); align-self: center; }
+.sheet h2 { font-size: 20px; font-weight: 800; }
+@keyframes up { from { transform: translateY(40px); opacity: 0; } }
+@keyframes fade { from { opacity: 0; } }
+.success { position: absolute; inset: 0; z-index: 35; background: var(--bg); display: flex; flex-direction: column; padding: calc(44px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom)); gap: 16px; animation: fade .2s ease; overflow-y: auto; }
+.tick { width: 88px; height: 88px; border-radius: 50%; background: var(--brand); color: #fff; display: grid; place-items: center; align-self: center; animation: pop .5s cubic-bezier(.2,1.6,.4,1); box-shadow: 0 0 0 10px var(--brand-soft); }
+@keyframes pop { from { transform: scale(.3); opacity: 0; } }
+.success h1 { text-align: center; font-size: 25px; font-weight: 800; }
+.success .sub { text-align: center; color: var(--muted); font-size: 14px; margin-top: -8px; }
+.rchips { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.rchip { background: color-mix(in srgb, var(--ok) 11%, #fff); color: var(--ok); font-weight: 800; font-size: 13px; padding: 7px 12px; border-radius: 999px; }
+.rchip.p { background: var(--brand-soft); color: var(--brand); }
+.spinner { width: 54px; height: 54px; border-radius: 50%; border: 5px solid var(--brand-mid); border-top-color: var(--brand); animation: spin .8s linear infinite; align-self: center; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.toast { position: absolute; left: 16px; right: 16px; bottom: 106px; z-index: 45; background: var(--ink); color: #fff; padding: 13px 16px; border-radius: 16px; font-size: 14px; font-weight: 600; animation: up .25s ease; }
+.track { display: flex; flex-direction: column; }
+.tstep { display: flex; gap: 12px; padding-bottom: 14px; position: relative; }
+.tstep:not(:last-child)::before { content: ""; position: absolute; left: 11px; top: 24px; bottom: 2px; width: 2px; background: var(--line); }
+.tstep.done:not(:last-child)::before { background: var(--brand); }
+.tstep .dot { width: 24px; height: 24px; border-radius: 50%; background: var(--line); flex: none; display: grid; place-items: center; color: #fff; }
+.tstep.done .dot { background: var(--brand); }
+.tstep.now .dot { box-shadow: 0 0 0 5px var(--brand-mid); }
+.tstep b { font-size: 14px; display: block; }
+.tstep span { font-size: 12px; color: var(--muted); }
+.confetti { position: absolute; inset: 0; pointer-events: none; z-index: 36; }
+
+/* Day 0 */
+.day0 { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 32px; text-align: center; background: #FFFFFF; }
+.day0 .slot { width: 128px; height: 128px; border-radius: 36px; border: 3px dashed #E3D0C1; display: grid; place-items: center; color: #D2B8A4; animation: breathe 2.4s ease-in-out infinite; }
+@keyframes breathe { 50% { transform: scale(.96); border-color: #EDAA7A; } }
+.day0 h1 { font-size: 21px; color: #B89F8E; font-weight: 800; }
+.day0 p { font-size: 14px; color: #B89F8E; max-width: 260px; }
+.day0 .ghosts { display: grid; grid-template-columns: repeat(4, 50px); gap: 12px; margin-top: 12px; }
+.day0 .ghosts span { height: 50px; border-radius: 15px; border: 2px dashed #F0E3D8; }
+
+/* Console */
+.swatches { display: flex; gap: 10px; flex-wrap: wrap; }
+.swatch { width: 38px; height: 38px; border-radius: 12px; border: 3px solid transparent; }
+.swatch.on { border-color: var(--ink); }
+.toggle { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-weight: 600; font-size: 14px; }
+.switch { width: 50px; height: 30px; border-radius: 15px; background: #E6D6C8; position: relative; transition: background .2s; flex: none; }
+.switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: transform .2s; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
+.switch.on { background: var(--brand); }
+.switch.on::after { transform: translateX(20px); }
+.progress { height: 8px; border-radius: 4px; background: var(--brand-soft); overflow: hidden; }
+.progress div { height: 100%; width: 0; background: var(--brand); animation: fill 1.6s ease forwards; }
+@keyframes fill { to { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="device" id="device"></div>
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- Icons ---------- */
+  const P = {
+    home: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
+    food: '<path d="M4 3v8a3 3 0 0 0 6 0V3M7 3v18M17 21V3c-2.5 1-4 3.5-4 7v3h4"/>',
+    scan: '<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10"/>',
+    bag: '<path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/>',
+    user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/>',
+    eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+    eyeoff: '<path d="M3 3l18 18M10.6 6.1A9.8 9.8 0 0 1 12 6c6 0 10 6 10 6a17 17 0 0 1-3.2 3.7M6.6 6.6C3.8 8.4 2 12 2 12s4 7 10 7c1.7 0 3.2-.5 4.5-1.2"/>',
+    back: '<path d="M15 5l-7 7 7 7"/>',
+    down: '<path d="M6 9l6 6 6-6"/>',
+    check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+    pin: '<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+    receipt: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3"/>',
+    send: '<path d="M4 12l16-8-6 16-2.5-6.5z"/>',
+    wallet: '<rect x="3" y="6" width="18" height="14" rx="3"/><path d="M16 13h2M3 10h18"/>',
+    star: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+    cog: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',
+    shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+    refresh: '<path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    bike: '<circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17l4-8h5l3 8M10 9l-2-3H6"/>',
+    gift: '<rect x="4" y="9" width="16" height="12" rx="2"/><path d="M12 9v12M3 9h18M12 9C9 9 7 4 10 4s2 5 2 5 0-5 3-5 1 5-3 5"/>',
+    bank: '<path d="M3 10h18M12 3l9 5H3zM5 10v8M19 10v8M9 10v8M15 10v8M3 21h18"/>',
+    signal: '<path d="M5 20v-4M10 20v-8M15 20V8M20 20V4"/>',
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>'
+  };
+  const ic = (n, s = 22, w = 2) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]}</svg>`;
+
+  /* ---------- Illustrations (flat, one style) ---------- */
+  const S_ = '<ellipse cx="32" cy="57" rx="21" ry="3.5" fill="#3A1A08" opacity=".1"/>';
+  const PL = '<ellipse cx="32" cy="45" rx="27" ry="10" fill="#E6DAD0"/><ellipse cx="32" cy="43" rx="27" ry="10" fill="#fff"/><ellipse cx="32" cy="43" rx="20" ry="6.5" fill="#F6F0EA"/>';
+  const BW = (fill) => '<path d="M13 34c3-6 35-6 38 0z" fill="' + fill + '"/><path d="M10 34h44a22 18 0 0 1-44 0z" fill="#3E6B8A"/><path d="M10 34h44" stroke="#2F5570" stroke-width="2"/><path d="M15 41h34" stroke="#fff" stroke-width="2" opacity=".3"/>';
+  const ST = '<path d="M26 14c-2-3 2-5 0-8M34 14c-2-3 2-5 0-8" stroke="#C9B8AA" stroke-width="2" fill="none" stroke-linecap="round"/>';
+  const A = {
+    fish: S_ + PL + '<path d="M13 39c6-8 18-10 28-5l9-5-2 9 2 8-9-4c-10 5-22 3-28-3z" fill="#7393AC"/><path d="M15 36c6-5 16-6 25-2" stroke="#9DB6C9" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M23 33l4 9M30 31l4 10M37 32l3 8" stroke="#3B2A20" stroke-width="2" stroke-linecap="round" opacity=".5"/><circle cx="18" cy="37" r="1.7" fill="#1E2A33"/><path d="M42 47a6 6 0 0 0 11-2z" fill="#9BC53D"/>',
+    squid: S_ + PL + '<path d="M9 41L55 35" stroke="#8B5E34" stroke-width="2.5" stroke-linecap="round"/><g fill="none" stroke="#E8B27A" stroke-width="5"><ellipse cx="20" cy="39" rx="6" ry="5"/><ellipse cx="32" cy="37.5" rx="6" ry="5"/><ellipse cx="44" cy="36" rx="6" ry="5"/></g><path d="M16 36l3 2M29 34l3 2M41 33l3 2" stroke="#7A4A22" stroke-width="1.6" opacity=".6"/><circle cx="26" cy="46" r="1.3" fill="#D8341E"/><circle cx="38" cy="45" r="1.3" fill="#D8341E"/>',
+    coconut: S_ + '<circle cx="32" cy="38" r="17" fill="#7FB04A"/><path d="M17 33c3-7 9-10 15-10s12 3 15 10z" fill="#EAF4D9"/><ellipse cx="32" cy="31" rx="12" ry="4" fill="#F8FCF0"/><path d="M39 9l-5 23" stroke="#FF8A3D" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="44" r="3" fill="#9CC766" opacity=".7"/>',
+    rice: S_ + BW('#fff') + '<path d="M14 34c2-13 34-13 36 0z" fill="#fff"/><circle cx="26" cy="28" r="1" fill="#EDE6DD"/><circle cx="34" cy="26" r="1" fill="#EDE6DD"/><circle cx="39" cy="30" r="1" fill="#EDE6DD"/>',
+    stew: S_ + BW('#E8A33A') + '<circle cx="22" cy="31" r="2.4" fill="#FFD23F"/><circle cx="28" cy="29.5" r="2.4" fill="#FFD23F"/><ellipse cx="35" cy="30" rx="2.8" ry="1.8" fill="#7A3B1E"/><ellipse cx="41" cy="31" rx="2.8" ry="1.8" fill="#7A3B1E"/><rect x="30" y="31" width="4" height="3" rx="1" fill="#F07A2E"/>' + ST,
+    bamboo: S_ + '<path d="M44 14c8-2 12 4 10 10-4-2-8-4-10-10z" fill="#5E9A35"/><rect x="22" y="14" width="20" height="40" rx="4" fill="#6FA341"/><path d="M22 28h20M22 42h20" stroke="#4E7E2B" stroke-width="2"/><ellipse cx="32" cy="14" rx="10" ry="3.5" fill="#A8D07A"/><path d="M24 14c2-6 14-6 16 0" fill="#9A4B2A"/>' + ST,
+    chili: S_ + '<ellipse cx="32" cy="46" rx="20" ry="7" fill="#fff" stroke="#E6DAD0" stroke-width="2"/><ellipse cx="32" cy="45" rx="15" ry="4.5" fill="#D8341E"/><path d="M18 30c8 7 20 7 27-2" stroke="#D8341E" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M45 28l5-5" stroke="#5E9A35" stroke-width="3" stroke-linecap="round"/>',
+    coffee: S_ + '<ellipse cx="32" cy="50" rx="22" ry="5" fill="#E6DAD0"/><path d="M44 31h3a5 5 0 0 1 0 10h-4" fill="none" stroke="#E2D5CA" stroke-width="3"/><path d="M16 28h28v10a14 12 0 0 1-28 0z" fill="#fff" stroke="#E2D5CA" stroke-width="1.5"/><ellipse cx="30" cy="28" rx="14" ry="3.5" fill="#5A3420"/>' + ST.replace(/M26 14/,'M25 21').replace(/M34 14/,'M33 21'),
+    icedcoffee: S_ + '<path d="M20 14h24l-3 40H23z" fill="#EADBCF" opacity=".6"/><path d="M21 26h22l-2 28H23z" fill="#8A5634"/><path d="M21.6 36h20.8l-1.4 18H23z" fill="#C89A6E"/><rect x="25" y="20" width="7" height="7" rx="1.5" fill="#fff" opacity=".85"/><rect x="32" y="24" width="7" height="7" rx="1.5" fill="#fff" opacity=".7"/><path d="M37 6l-3 30" stroke="#C2410C" stroke-width="3" stroke-linecap="round"/><path d="M20 14h24" stroke="#D9CBBE" stroke-width="2"/>',
+    tart: S_ + '<ellipse cx="32" cy="43" rx="20" ry="9" fill="#C9852F"/><ellipse cx="32" cy="39" rx="20" ry="9" fill="#E3A447"/><ellipse cx="32" cy="38" rx="15" ry="6" fill="#F7D774"/><circle cx="27" cy="37" r="2.5" fill="#8A4A12"/><circle cx="36" cy="39" r="2" fill="#8A4A12"/><circle cx="34" cy="35.5" r="1.6" fill="#A85E1C"/>',
+    bread: S_ + '<ellipse cx="24" cy="42" rx="14" ry="9" fill="#C98A3E"/><ellipse cx="40" cy="39" rx="14" ry="9" fill="#E8AE5E"/><path d="M34 35l4 3M39 33l4 3M44 34l3 3" stroke="#A86B2C" stroke-width="2" stroke-linecap="round"/><path d="M18 40l3 3M23 39l3 3" stroke="#9A6224" stroke-width="2" stroke-linecap="round"/>',
+    cake: S_ + '<path d="M14 36h36v16H14z" fill="#F1D9A0"/><path d="M14 43h36" stroke="#fff" stroke-width="3"/><path d="M14 36l12-12h24v12z" fill="#FFF7E6"/><path d="M50 24v12" stroke="#EFE2C8" stroke-width="1"/><circle cx="34" cy="29" r="2" fill="#fff"/><circle cx="40" cy="31" r="1.6" fill="#fff"/><circle cx="37" cy="26" r="3" fill="#7FB04A"/>',
+    sandwich: S_ + '<path d="M10 40c0-8 10-12 22-12s22 4 22 12z" fill="#E3A85B"/><path d="M18 32l2-1M28 30h2M38 31l2 1" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".6"/><rect x="10" y="40" width="44" height="5" rx="2.5" fill="#B5543A"/><path d="M11 44c6 3 36 3 42 0" stroke="#7FB04A" stroke-width="3" fill="none"/><path d="M10 47h44c0 4-10 6-22 6s-22-2-22-6z" fill="#D99A4E"/>',
+    chicken: S_ + PL + '<path d="M40 38l9 7" stroke="#F3E6D3" stroke-width="5" stroke-linecap="round"/><circle cx="51" cy="46" r="3.5" fill="#F3E6D3"/><circle cx="52" cy="43" r="3" fill="#F3E6D3"/><path d="M15 44c-5-6-2-17 9-20s19 4 17 12-9 11-17 11z" fill="#C46A24"/><path d="M20 31c3-3 8-4 12-3" stroke="#E08A3E" stroke-width="3" stroke-linecap="round" fill="none"/>',
+    earbuds: S_ + '<rect x="22" y="18" width="4" height="9" rx="2" fill="#fff" stroke="#C8CEDE" stroke-width="1.5"/><rect x="38" y="18" width="4" height="9" rx="2" fill="#fff" stroke="#C8CEDE" stroke-width="1.5"/><circle cx="24" cy="16" r="6" fill="#fff" stroke="#C8CEDE" stroke-width="1.5"/><circle cx="40" cy="16" r="6" fill="#fff" stroke="#C8CEDE" stroke-width="1.5"/><rect x="14" y="26" width="36" height="27" rx="12" fill="#fff" stroke="#D2D7E4" stroke-width="2"/><path d="M14 37h36" stroke="#D2D7E4" stroke-width="1.5"/><circle cx="32" cy="45" r="1.6" fill="#4CAF7A"/>',
+    powerbank: S_ + '<rect x="18" y="12" width="28" height="42" rx="7" fill="#2F3A4A"/><rect x="21" y="15" width="22" height="36" rx="5" fill="#3B4A5E"/><circle cx="26" cy="45" r="1.8" fill="#4CD08A"/><circle cx="31" cy="45" r="1.8" fill="#4CD08A"/><circle cx="36" cy="45" r="1.8" fill="#4CD08A"/><path d="M34 21l-6 10h5l-2 8 7-11h-5l2-7z" fill="#FFD23F"/>',
+    scarf: S_ + '<path d="M16 48v7M22 48v7M28 48v7M34 48v7M40 48v7M46 48v7" stroke="#8E1E18" stroke-width="2"/><rect x="12" y="20" width="40" height="28" rx="2" fill="#B3261E"/><path d="M12 27h40M12 41h40" stroke="#1E1A3A" stroke-width="4"/><path d="M14 34h36" stroke="#F2C14E" stroke-width="3" stroke-dasharray="4 3"/><path d="M18 24l3-2 3 2 3-2 3 2 3-2 3 2 3-2 3 2 3-2 3 2" stroke="#F2C14E" stroke-width="1.2" fill="none"/>',
+    beans: S_ + '<path d="M18 20h28l2 34H16z" fill="#C79A6B"/><path d="M18 20l3-6h22l3 6z" fill="#B0845A"/><rect x="22" y="30" width="20" height="15" rx="3" fill="#F7EFE4"/><ellipse cx="29" cy="37.5" rx="3" ry="4" fill="#5A3420"/><ellipse cx="35" cy="37.5" rx="3" ry="4" fill="#6B4027"/><path d="M29 34v7M35 34v7" stroke="#C89A6E" stroke-width="1"/>',
+    sim: S_ + '<path d="M18 12h20l8 8v32a3 3 0 0 1-3 3H21a3 3 0 0 1-3-3z" fill="#fff" stroke="#D3C6E8" stroke-width="2"/><rect x="24" y="30" width="16" height="14" rx="3" fill="#E3B341"/><path d="M24 37h16M32 30v14" stroke="#B8891F" stroke-width="1.2"/>',
+    stand: S_ + '<path d="M22 54l8-15h4l8 15z" fill="#9AA6B8"/><g transform="rotate(-8 32 27)"><rect x="20" y="8" width="24" height="36" rx="4" fill="#2F3A4A"/><rect x="23" y="11" width="18" height="29" rx="2" fill="#8EC5FF"/><circle cx="32" cy="25" r="5" fill="#fff" opacity=".5"/></g>',
+    bowl: S_ + BW('#F2C14E') + '<path d="M18 30c4 2 8-2 12 0s8-2 12 0" stroke="#D89A22" stroke-width="2" fill="none"/><path d="M40 10l-8 22M47 12l-10 20" stroke="#8B5E34" stroke-width="2.5" stroke-linecap="round"/>',
+    bag: '<path d="M16 24h32l-3 30H19z" fill="#E8457A"/><path d="M16 24h32l-1 6H17z" fill="#C93565"/><path d="M25 24v-4a7 7 0 0 1 14 0v4" stroke="#8E1E45" stroke-width="3" fill="none"/><path d="M23 40h18" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".5"/>',
+    tag: '<path d="M10 32l20-20h22v22L32 54z" fill="#F2B233"/><circle cx="43" cy="21" r="3.5" fill="#fff"/><path d="M24 36l8-8M28 40l8-8" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".85"/>',
+    phone: '<rect x="20" y="8" width="24" height="48" rx="6" fill="#5B4BC4"/><rect x="23" y="13" width="18" height="36" rx="2" fill="#EDEBFF"/><rect x="26" y="37" width="3" height="7" rx="1" fill="#5B4BC4"/><rect x="30.5" y="32" width="3" height="12" rx="1" fill="#5B4BC4"/><rect x="35" y="26" width="3" height="18" rx="1" fill="#5B4BC4"/>',
+    bolt: '<circle cx="32" cy="32" r="22" fill="#FFD23F"/><path d="M35 13L20 36h11l-3 15 16-23H33z" fill="#C2410C"/>',
+    globe: '<circle cx="32" cy="35" r="20" fill="#3D9AE0"/><path d="M19 26c6 2 6 8 12 8s4 8 0 12-7 2-7 8M41 19c-2 4 2 8 6 8s5 4 5 6" fill="none" stroke="#7BD08A" stroke-width="5" stroke-linecap="round"/><path d="M7 21c10-12 34-15 46-3" stroke="#C2410C" stroke-width="2.5" stroke-dasharray="4 4" fill="none"/><path d="M50 12l7 7-9 1z" fill="#C2410C"/>',
+    give: '<path d="M32 30c-5-8-17-3-10 7l10 8 10-8c7-10-5-15-10-7z" fill="#E8457A"/><path d="M6 50l10-3c5-3 10-3 14 0h9c3 0 3 4 0 4H28M6 57l12-2c7 3 15 3 22-1l13-9c2-2 0-5-3-4l-11 6" fill="#F2C9A0" stroke="#D9A574" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>',
+    more: '<rect x="13" y="13" width="16" height="16" rx="5" fill="#C2410C"/><rect x="35" y="13" width="16" height="16" rx="5" fill="#F2B233"/><rect x="13" y="35" width="16" height="16" rx="5" fill="#3D9AE0"/><rect x="35" y="35" width="16" height="16" rx="8" fill="#7BB34A"/>',
+    scooter: S_ + '<rect x="12" y="22" width="18" height="15" rx="3" fill="#F2B233"/><path d="M18 46h20l6-18h6" stroke="#C2410C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="18" cy="46" r="7" fill="#2F3A4A"/><circle cx="46" cy="46" r="7" fill="#2F3A4A"/><circle cx="18" cy="46" r="3" fill="#C9CED8"/><circle cx="46" cy="46" r="3" fill="#C9CED8"/>',
+    drop: '<path d="M32 8C24 22 16 30 16 40a16 16 0 0 0 32 0c0-10-8-18-16-32z" fill="#3D9AE0"/><path d="M24 40a8 8 0 0 0 8 8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/>',
+    wifi: S_ + '<path d="M18 36l-4-14M46 36l4-14" stroke="#5B4BC4" stroke-width="3" stroke-linecap="round"/><path d="M24 24a12 12 0 0 1 16 0M28 29a6 6 0 0 1 8 0" stroke="#8C7FE8" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="12" y="36" width="40" height="15" rx="5" fill="#5B4BC4"/><circle cx="20" cy="43.5" r="2" fill="#7BF0B0"/><circle cx="27" cy="43.5" r="2" fill="#7BF0B0"/>',
+    store: S_ + '<rect x="14" y="28" width="36" height="25" fill="#FFF7E6"/><path d="M10 18h44l-2 11H12z" fill="#C2410C"/><path d="M19 18l-2 11M28 18v11M37 18v11M46 18l2 11" stroke="#fff" stroke-width="3"/><rect x="20" y="37" width="10" height="16" fill="#8A5634"/><rect x="34" y="37" width="10" height="8" fill="#8EC5FF"/>',
+    market: S_ + '<circle cx="24" cy="25" r="7" fill="#7BB34A"/><circle cx="37" cy="23" r="7" fill="#E04A2E"/><path d="M40 17l5-7" stroke="#5E9A35" stroke-width="3" stroke-linecap="round"/><path d="M10 30h44l-6 23H16z" fill="#C79A6B"/><path d="M14 38h36M16 46h32" stroke="#A47548" stroke-width="2"/>',
+    church: S_ + '<path d="M18 30l14-12 14 12v23H18z" fill="#FFF7E6"/><path d="M14 32l18-16 18 16" stroke="#C2410C" stroke-width="4" fill="none" stroke-linejoin="round"/><path d="M32 3v11M27.5 7.5h9" stroke="#C2410C" stroke-width="3" stroke-linecap="round"/><path d="M28 53V43a4 4 0 0 1 8 0v10z" fill="#8A5634"/><circle cx="32" cy="31" r="3" fill="#8EC5FF"/>',
+    books: S_ + '<rect x="13" y="20" width="10" height="33" rx="2" fill="#3D9AE0"/><rect x="25" y="13" width="10" height="40" rx="2" fill="#F2B233"/><g transform="rotate(12 44 38)"><rect x="38" y="22" width="10" height="31" rx="2" fill="#7BB34A"/></g><path d="M15 26h6M27 19h6" stroke="#fff" stroke-width="2" opacity=".6"/>',
+    cloud: '<path d="M18 38a10 10 0 0 1 2-20 14 14 0 0 1 26 2 9 9 0 0 1 0 18z" fill="#9FB3C8"/><path d="M22 44l-3 9M32 44l-3 9M42 44l-3 9" stroke="#3D9AE0" stroke-width="3" stroke-linecap="round"/>',
+    gift: S_ + '<rect x="14" y="27" width="36" height="26" rx="3" fill="#E8457A"/><rect x="11" y="20" width="42" height="10" rx="3" fill="#F06B95"/><rect x="29" y="20" width="6" height="33" fill="#FFD23F"/><path d="M32 20c-4-8-14-8-12-2s12 2 12 2 10 4 12-2-8-6-12 2z" fill="#FFD23F"/>',
+    bank: S_ + '<path d="M10 24l22-12 22 12z" fill="#2E7D5B"/><rect x="12" y="24" width="40" height="4" fill="#24654A"/><path d="M17 30v16M27 30v16M37 30v16M47 30v16" stroke="#3FA37A" stroke-width="5"/><rect x="10" y="46" width="44" height="7" rx="2" fill="#24654A"/>',
+    money: S_ + '<rect x="10" y="20" width="44" height="27" rx="4" fill="#4CAF7A"/><circle cx="32" cy="33.5" r="7.5" fill="#2E8A58"/><path d="M32 28.5v10M34.5 30.5h-4a1.5 1.5 0 0 0 0 3h3a1.5 1.5 0 0 1 0 3h-4" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/>',
+    shield: '<path d="M32 8l20 7v14c0 13-9 21-20 26-11-5-20-13-20-26V15z" fill="#2E7D5B"/><path d="M23 32l6 6 12-12" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+  };
+  const art = (k, s = 40) => (A[k] ? `<svg width="${s}" height="${s}" viewBox="0 0 64 64" aria-hidden="true">${A[k]}</svg>` : (k || ''));
+
+  /* ---------- State ---------- */
+  const DEFAULT_CFG = { launched: true, color: '#C2410C', modules: { food: true, shop: true, deals: true, mobile: true, bills: true, services: true } };
+  const fresh = () => ({
+    bal: 86.4, pts: 1250, dataLeft: 3.2, dataTotal: 10, shopCart: [], food: { m: null, items: {} }, orders: [], vouchers: [], claimed: [], billsPaid: [], remitIn: [],
+    tx: [
+      { t: 'Kios Mana Joana', s: 'Scan to pay · Yesterday', a: -3.25, e: 'store' },
+      { t: 'Cashback', s: 'Electricity credit reward · Mon', a: 1, e: 'gift' },
+      { t: 'Ikan Grelhado Areia Branca', s: 'Food order · Mon', a: -6, e: 'fish' },
+      { t: 'Received from Australia', s: 'From João · Sun', a: 200, e: 'globe' }
+    ]
+  });
+  let cfg = JSON.parse(JSON.stringify(DEFAULT_CFG));
+  let st = fresh();
+  const ui = { tab: 'home', view: null, hide: false, cat: 'All', fcat: 'All', overlay: null, payAmt: '', merchant: null, fitrah: 1, harta: '', mid: null, draft: null, publishing: false };
+
+  const store = {
+    get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* in memory only */ } }
+  };
+  const sc = store.get('sapp-tl-cfg'); if (sc) cfg = Object.assign(cfg, sc, { modules: Object.assign({}, DEFAULT_CFG.modules, sc.modules || {}) });
+  const ss = store.get('sapp-tl-state'); if (ss) st = Object.assign(st, ss);
+  const persist = () => store.set('sapp-tl-state', st);
+
+  const $ = (s) => document.querySelector(s);
+  const dev = $('#device');
+  const money = (n) => '$' + Math.abs(n).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  const fmt = (n) => n.toLocaleString('en-US');
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const hour = () => new Date().getHours();
+  const applyBrand = () => { document.documentElement.style.setProperty('--brand', cfg.color); const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', cfg.color); };
+
+  /* ---------- Content ---------- */
+  const MERCHANTS = [
+    { id: 'm1', name: 'Ikan Grelhado Areia Branca', cat: 'Seafood', rating: 4.8, eta: '20–30 min', fee: 1, bg: '#FFE7D6', e: 'fish', promo: '20% off', open: [10, 22], menu: [
+      { id: 'a1', n: 'Ikan Sabuko Grelhado', d: 'Grilled mackerel, rice, budu', p: 4.5, e: 'fish' }, { id: 'a2', n: 'Grilled Squid', d: 'Lime, chilli, garlic', p: 5, e: 'squid' }, { id: 'a3', n: 'Coconut Water', d: 'Fresh young coconut', p: 1.5, e: 'coconut' }, { id: 'a4', n: 'Extra Rice', d: 'Steamed white rice', p: 0.5, e: 'rice' } ] },
+    { id: 'm2', name: 'Warung Tukir Becora', cat: 'Local', rating: 4.7, eta: '20–30 min', fee: 1, bg: '#FFF1C9', e: 'bamboo', promo: 'Free delivery', open: [8, 21], menu: [
+      { id: 'b1', n: 'Tukir', d: 'Meat slow-cooked in bamboo', p: 5, e: 'bamboo' }, { id: 'b2', n: "Batar Da'an", d: 'Corn, beans and pumpkin stew', p: 2.5, e: 'stew' }, { id: 'b3', n: 'Ai-manas Sambal', d: 'Fresh chilli relish', p: 0.5, e: 'chili' } ] },
+    { id: 'm3', name: 'Café Letefoho Dili', cat: 'Coffee', rating: 4.9, eta: '10–20 min', fee: 0.75, bg: '#EADBCF', e: 'coffee', promo: null, open: [7, 20], menu: [
+      { id: 'c1', n: 'Timor Arabica Pour-over', d: 'Single origin, Ermera', p: 2.5, e: 'coffee' }, { id: 'c2', n: 'Iced Kafé Susu', d: 'Coffee with condensed milk', p: 2.8, e: 'icedcoffee' }, { id: 'c3', n: 'Pastel de Nata', d: 'Custard tart, baked today', p: 1.2, e: 'tart' } ] },
+    { id: 'm4', name: 'Padaria Mana Rosa', cat: 'Bakery', rating: 4.6, eta: '15–25 min', fee: 0.75, bg: '#E6F4DC', e: 'bread', promo: 'Buy 2 free 1', open: [6, 12], menu: [
+      { id: 'd1', n: 'Pão (6 rolls)', d: 'Fresh morning bread', p: 1.5, e: 'bread' }, { id: 'd2', n: 'Bolo de Coco', d: 'Coconut cake slice', p: 1.5, e: 'cake' } ] },
+    { id: 'm5', name: 'Bifana Grill Kolmera', cat: 'Western', rating: 4.5, eta: '25–35 min', fee: 1.5, bg: '#FBD9DF', e: 'sandwich', promo: null, open: [11, 23], menu: [
+      { id: 'e1', n: 'Bifana', d: 'Portuguese-style pork roll', p: 4.5, e: 'sandwich' }, { id: 'e2', n: 'Chicken and Chips', d: 'Peri-peri, side salad', p: 6, e: 'chicken' } ] }
+  ];
+  const PRODUCTS = [
+    { id: 'p1', n: 'Wireless Earbuds Pro', by: 'Gadget Hub Dili', cat: 'Gadgets', p: 39, e: 'earbuds', bg: '#E3E8FF', del: 'Delivery by shop' },
+    { id: 'p2', n: 'Power Bank 10,000mAh', by: 'Gadget Hub Dili', cat: 'Gadgets', p: 22, e: 'powerbank', bg: '#DDF4EC', del: 'Delivery by shop' },
+    { id: 'p3', n: 'Handwoven Tais Scarf', by: 'Tais Weavers Co-op', cat: 'Local crafts', p: 28, e: 'scarf', bg: '#FBE0EC', del: 'Self pickup' },
+    { id: 'p4', n: 'Timor Coffee Beans 500g', by: 'Ermera Coffee Co-op', cat: 'Local crafts', p: 9, e: 'beans', bg: '#EADBCF', del: 'Delivery by shop' },
+    { id: 'p5', n: 'Tourist SIM + 20GB', by: 'Mobile Store', cat: 'Telco', p: 10, e: 'sim', bg: '#F3E1FF', del: 'Delivery by shop' },
+    { id: 'p6', n: 'Smartphone Stand', by: 'Gadget Hub Dili', cat: 'Gadgets', p: 8, e: 'stand', bg: '#E1F1FF', del: 'Delivery by shop' }
+  ];
+  const DEALS = [
+    { id: 'v1', t: '20% off Ikan Grelhado Areia Branca', s: 'Min spend $5 · today only', cost: 0, e: 'fish', bg: '#FFE7D6' },
+    { id: 'v2', t: 'Free delivery on Food', s: 'Up to $1.50 · 1 use', cost: 250, e: 'scooter', bg: '#E6F4DC' },
+    { id: 'v3', t: '$1 off any data pack', s: 'Mobile · valid 7 days', cost: 400, e: 'phone', bg: '#F3E1FF' },
+    { id: 'v4', t: '1-for-1 Iced Kafé Susu', s: 'Café Letefoho Dili', cost: 600, e: 'icedcoffee', bg: '#EADBCF' },
+    { id: 'v5', t: '$2 electricity credit', s: 'Prepaid meter top-up', cost: 1000, e: 'bolt', bg: '#FFF1C9' }
+  ];
+  const PACKS = [
+    { id: 'k1', gb: 1, n: '1GB Daily', d: 'Valid 24 hours', p: 1 },
+    { id: 'k5', gb: 5, n: '5GB Weekly', d: 'Valid 7 days', p: 5 },
+    { id: 'k15', gb: 15, n: '15GB Monthly', d: 'Valid 30 days · best value', p: 12 },
+    { id: 'kw', gb: 30, n: 'Unlimited Weekend', d: 'Saturday and Sunday, 4G', p: 4 }
+  ];
+  const BILLS = [
+    { id: 'power', n: 'Electricity credit', org: 'Prepaid meter', acc: '•••• 4821', due: 20, e: 'bolt', bg: '#FFF1C9' },
+    { id: 'water', n: 'Water', org: 'Water Services', acc: '•••• 1093', due: 8.5, e: 'drop', bg: '#DDEFFF' },
+    { id: 'fibre', n: 'Home internet', org: 'Fibre 50Mbps', acc: '•••• 7710', due: 35, e: 'wifi', bg: '#F3E1FF' }
+  ];
+  const REMIT = [
+    { id: 'r1', from: 'João', rel: 'Brother', where: 'Australia', flag: '🇦🇺', amt: 250 },
+    { id: 'r2', from: 'Domingos', rel: 'Cousin', where: 'United Kingdom', flag: '🇬🇧', amt: 180 },
+    { id: 'r3', from: 'Tio Abel', rel: 'Uncle', where: 'South Korea', flag: '🇰🇷', amt: 300 }
+  ];
+  const QR = [{ n: 'Kios Mana Joana', t: 'Kiosk', e: 'store' }, { n: 'Merkadu Taibessi Stall 22', t: 'Market', e: 'market' }, { n: 'Café Letefoho Dili', t: 'Café', e: 'coffee' }];
+  const isOpen = (m) => { const h = hour(); return h >= m.open[0] && h < m.open[1]; };
+  const hh = (h) => (h % 12 || 12) + (h < 12 ? 'am' : 'pm');
+
+  /* ---------- Money ---------- */
+  function addTx(t, s, a, e) { st.tx.unshift({ t, s: s + ' · Just now', a, e }); }
+  function charge(amount, title, sub, e, o = {}) {
+    if (amount > st.bal + 0.001) { toast('Not enough balance. Top up your wallet first.'); return false; }
+    st.bal = +(st.bal - amount).toFixed(2); addTx(title, sub, -amount, e);
+    const earned = Math.max(1, Math.round(amount * (o.rate || 1))); st.pts += earned;
+    let cb = 0; if (o.cashback) { cb = +(amount * o.cashback).toFixed(2); st.bal = +(st.bal + cb).toFixed(2); addTx('Cashback', title, cb, 'gift'); }
+    persist(); return { earned, cb };
+  }
+
+  /* ---------- Render ---------- */
+  function render() {
+    applyBrand();
+    const chrome = '<div class="statusbar"><span>9:41</span><span>5G ▮▮▮</span></div><div class="island"></div>';
+    if (!cfg.launched) { dev.innerHTML = chrome + day0() + overlay(); return; }
+    const body = ui.view ? sub() : page();
+    const fc = foodCount();
+    const showCart = ui.view === 'merchant' && fc && st.food.m === ui.mid;
+    dev.innerHTML = chrome + `<div class="screen ${ui.view ? 'sub' : ''}" id="screen">${body}</div>` + (showCart ? cartbar() : '') + (ui.view ? '' : tabbar()) + overlay();
+  }
+  function day0() {
+    return `<div class="day0" role="main"><button class="slot" id="d0" aria-label="App slot">${ic('plus', 44, 2.5)}</button><h1>Something new is coming</h1><p>Keep this page open. Your new everyday app will appear here.</p><div class="ghosts" aria-hidden="true">${'<span></span>'.repeat(8)}</div></div>`;
+  }
+  function tabbar() {
+    const sc = st.shopCart.reduce((a, c) => a + c.q, 0);
+    const t = (id, l, i) => `<button class="tab ${ui.tab === id ? 'on' : ''}" data-tab="${id}">${ic(i, 23)}${l}${id === 'shop' && sc ? `<span class="badge">${sc}</span>` : ''}</button>`;
+    return `<nav class="tabbar" aria-label="Main">${t('home', 'Home', 'home')}${cfg.modules.food ? t('food', 'Food', 'food') : t('deals', 'Deals', 'gift')}<button class="tab scan" data-go="scan"><i>${ic('scan', 26)}</i>Pay</button>${cfg.modules.shop ? t('shop', 'Shop', 'bag') : t('wallet', 'Wallet', 'wallet')}${t('me', 'Account', 'user')}</nav>`;
+  }
+  function page() {
+    return ({ food: foodTab, shop: shopTab, me: meTab, deals: () => head('Deals', false) + dealsBody(), wallet: walletTab })[ui.tab]?.() || homeTab();
+  }
+  function ring(l, t) {
+    const r = 27, c = 2 * Math.PI * r, f = Math.min(1, l / t);
+    return `<svg class="ring" viewBox="0 0 64 64" role="img" aria-label="${l.toFixed(1)} of ${t} GB left"><circle cx="32" cy="32" r="${r}" fill="none" stroke="var(--brand-soft)" stroke-width="7"/><circle cx="32" cy="32" r="${r}" fill="none" stroke="var(--brand)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - f)}" transform="rotate(-90 32 32)"/><text x="32" y="37" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="14" fill="var(--ink)">${Math.round(f * 100)}%</text></svg>`;
+  }
+  function mcard(m) {
+    const o = isOpen(m);
+    return `<button class="mcard" data-merchant="${m.id}"><div class="pic" style="background:${m.bg}">${art(m.e, 74)}${m.promo ? `<span class="promo-pill">${m.promo}</span>` : ''}${o ? '' : `<span class="closed">Opens ${hh(m.open[0])}</span>`}</div><div class="body"><b>${esc(m.name)}</b><div class="meta"><span class="star">★</span>${m.rating} · ${m.eta}</div></div></button>`;
+  }
+  function txRow(x) { return `<div class="row"><span class="ic">${art(x.e || 'money', 28)}</span><span class="grow"><b>${esc(x.t)}</b><span>${esc(x.s)}</span></span><span class="amt num ${x.a > 0 ? 'pos' : ''}">${x.a > 0 ? '+' : '−'}${money(x.a)}</span></div>`; }
+
+  function homeTab() {
+    const m = cfg.modules, g = hour() < 12 ? 'Bondia' : hour() < 18 ? 'Botarde' : 'Bonoite';
+    const svcs = [m.food && ['food', 'Food', 'bowl', '#FFE7D6', 'tab'], m.shop && ['shop', 'Shop', 'bag', '#FBE0EC', 'tab'], m.deals && ['deals', 'Deals', 'tag', '#FFF1C9', 'go', 'NEW'], m.mobile && ['mobile', 'Mobile', 'phone', '#F3E1FF', 'go'], m.bills && ['bills', 'Power and bills', 'bolt', '#DDEFFF', 'go'], m.services && ['remit', 'From abroad', 'globe', '#DDF4EC', 'go', 'FREE'], m.services && ['donate', 'Give', 'give', '#FFE3E3', 'go'], ['services', 'More', 'more', '#EFE8EC', 'go']].filter(Boolean);
+    const open = MERCHANTS.filter(isOpen).concat(MERCHANTS.filter((x) => !isOpen(x)));
+    return `<header class="hero">
+        <div class="topbar"><button class="loc" data-toast="Delivery address: Home"><small>Deliver to</small><b>Home ${ic('down', 16, 2.5)}</b></button><button class="iconbtn" data-toast="No new notifications" aria-label="Notifications">${ic('bell', 19)}<span class="dotbadge"></span></button><button class="avatar" id="avatar" data-tab="me" aria-label="Account">M</button></div>
+        <button class="search" data-tab="${m.food ? 'food' : 'home'}">${ic('search', 18)}Search food, shops and services</button>
+        <section class="walletcard" aria-label="Wallet">
+          <div class="wc-top"><div><small>${ic('wallet', 15)}Wallet balance <button data-act="hide" aria-label="${ui.hide ? 'Show' : 'Hide'} balance" style="color:#fff;opacity:.8;display:inline-flex">${ic(ui.hide ? 'eyeoff' : 'eye', 15)}</button></small><p class="wc-bal num">${ui.hide ? '$ ••••' : money(st.bal)}</p></div><button class="ptspill" data-go="deals">${ic('star', 13, 2.5)}${fmt(st.pts)} pts</button></div>
+          <div class="wc-actions"><button class="wca" data-go="topup"><i>${ic('plus')}</i>Top up</button><button class="wca" data-go="scan"><i>${ic('scan')}</i>Scan</button><button class="wca" data-go="transfer"><i>${ic('send')}</i>Transfer</button><button class="wca" data-tab="wallet"><i>${ic('receipt')}</i>History</button></div>
+        </section>
+      </header>
+      <div class="section"><div class="services">${svcs.map(([k, l, e, bg, how, tag]) => `<button class="svc" data-${how}="${k}"><i style="background:${bg}">${art(e, 34)}${tag ? `<span class="tag">${tag}</span>` : ''}</i>${l}</button>`).join('')}</div></div>
+      ${m.deals ? `<div class="section"><div class="hscroll">
+        <button class="banner" data-merchant="m1" style="background:linear-gradient(135deg,#E2533A,#C2410C)"><span class="big">${art('fish', 104)}</span><small>Food deal</small><h3>20% off grilled fish by the beach</h3><p>Areia Branca, today only. Min spend $5.</p></button>
+        <button class="banner" data-go="bills" style="background:linear-gradient(135deg,#3C2A8F,#1B1050)"><span class="big">${art('bolt', 96)}</span><small>Power</small><h3>Top up your meter, get 5% back</h3><p>Prepaid electricity, water and internet.</p></button>
+        <button class="banner" data-go="remit" style="background:linear-gradient(135deg,#17805F,#0B3F30)"><span class="big">${art('globe', 100)}</span><small>From abroad</small><h3>Money from family, free to receive</h3><p>Australia, UK and Korea, straight to your wallet.</p></button>
+      </div></div>` : ''}
+      ${m.food ? `<div class="section"><div class="shead"><h2>Popular near you</h2><button class="link" data-tab="food">See all</button></div><div class="hscroll">${open.map(mcard).join('')}</div></div>` : ''}
+      ${m.mobile ? `<div class="section"><div class="card plan">${ring(st.dataLeft, st.dataTotal)}<div class="info"><p class="small">Prepaid · 4G</p><h3 class="num">${st.dataLeft.toFixed(1)} GB left</h3><p class="small" style="font-weight:500">Valid 12 more days</p></div><button class="btn sm" data-go="mobile">Add data</button></div></div>` : ''}
+      <div class="section"><div class="shead"><h2>Recent activity</h2><button class="link" data-tab="wallet">See all</button></div><div class="card" style="padding:2px 16px">${st.tx.slice(0, 3).map(txRow).join('')}</div></div>
+      <p class="foot">${g}, Maria · Demo app · sample data, no real money</p>`;
+  }
+
+  function head(t, back = true) { return `<div class="pagehead">${back ? `<button class="back" data-act="back" aria-label="Back">${ic('back', 20)}</button>` : ''}<h1>${esc(t)}</h1></div>`; }
+
+  function foodTab() {
+    const cats = ['All', 'Seafood', 'Local', 'Coffee', 'Bakery', 'Western'];
+    const list = MERCHANTS.filter((m) => ui.fcat === 'All' || m.cat === ui.fcat);
+    return head('Food', false) + `<div class="pad">
+      <button class="search" data-toast="Search is not part of this demo" style="box-shadow:0 1px 0 var(--line)">${ic('search', 18)}Craving something?</button>
+      <div class="chips">${cats.map((c) => `<button class="chip ${ui.fcat === c ? 'on' : ''}" data-fcat="${c}">${c}</button>`).join('')}</div>
+      ${list.map((m) => { const o = isOpen(m); return `<button class="mrow" data-merchant="${m.id}"><span class="pic" style="background:${m.bg}">${art(m.e, 62)}${o ? '' : `<span class="closed">Closed</span>`}</span><span class="grow"><b>${esc(m.name)}</b><span class="meta"><span class="star">★</span>${m.rating} · ${m.cat} · ${m.eta}</span><span class="meta">${ic('bike', 14)} ${money(m.fee)} delivery${m.promo ? ` · <span style="color:var(--brand);font-weight:800">${m.promo}</span>` : ''}</span>${o ? '' : `<span class="meta" style="color:#B26A00">Opens ${hh(m.open[0])} · browse the menu now</span>`}</span></button>`; }).join('')}
+    </div>`;
+  }
+
+  function foodCount() { return Object.values(st.food.items).reduce((a, b) => a + b, 0); }
+  function foodTotal() { const m = MERCHANTS.find((x) => x.id === st.food.m); if (!m) return 0; return Object.entries(st.food.items).reduce((a, [id, q]) => a + m.menu.find((i) => i.id === id).p * q, 0); }
+  function cartbar() { return `<button class="cartbar" data-go="checkout"><span class="n">${foodCount()}</span><span style="flex:1">View cart</span><span class="num">${money(foodTotal())}</span></button>`; }
+
+  function merchantPage() {
+    const m = MERCHANTS.find((x) => x.id === ui.mid); const o = isOpen(m);
+    const q = (id) => (st.food.m === m.id ? st.food.items[id] || 0 : 0);
+    return `<div class="merchant-hero" style="background:${m.bg}"><button class="back" data-act="back" aria-label="Back">${ic('back', 20)}</button>${art(m.e, 130)}</div>
+      <div class="minfo"><h1>${esc(m.name)}</h1><div class="meta" style="font-size:13px"><span class="star">★</span>${m.rating} (1.2k) · ${m.cat} · ${ic('clock', 14)} ${m.eta} · ${ic('bike', 14)} ${money(m.fee)}</div></div>
+      <div class="pad" style="background:var(--card);padding-bottom:16px">
+        ${o ? '' : `<div class="notice">${ic('clock', 18)}Closed now. Opens ${hh(m.open[0])}. You can add items, and check out once it opens.</div>`}
+        ${m.promo ? `<div class="notice" style="background:var(--brand-soft);color:var(--brand)">${ic('gift', 18)}${m.promo} on this order</div>` : ''}
+        <div>${m.menu.map((i) => `<div class="item"><span class="pic" style="background:${m.bg}">${art(i.e, 54)}</span><span class="grow"><b>${esc(i.n)}</b><p>${esc(i.d)}</p><span class="price num">${money(i.p)}</span></span>${q(i.id) ? `<span class="qty"><button data-fq="${i.id}:-1" aria-label="Remove one">−</button><b class="num">${q(i.id)}</b><button data-fq="${i.id}:1" aria-label="Add one">+</button></span>` : `<button class="add" data-fq="${i.id}:1" aria-label="Add ${esc(i.n)}">${ic('plus', 18, 2.6)}</button>`}</div>`).join('')}</div>
+      </div>`;
+  }
+
+  function checkoutPage() {
+    const m = MERCHANTS.find((x) => x.id === st.food.m); if (!m) return head('Cart') + '<div class="pad"><div class="card">Your cart is empty.</div></div>';
+    const o = isOpen(m), subT = foodTotal();
+    const disc = m.promo === '20% off' && subT >= 5 ? +(subT * 0.2).toFixed(2) : 0;
+    const freeDel = m.promo === 'Free delivery' || st.vouchers.includes('v2');
+    const fee = freeDel ? 0 : m.fee, total = +(subT - disc + fee).toFixed(2);
+    return head('Checkout') + `<div class="pad">
+      <div class="card"><div class="row" style="padding-top:0">${'<span class="ic">' + ic('pin', 20) + '</span>'}<span class="grow"><b>Home</b><span>Bairro Pite, Dili · Leave at the gate</span></span></div><div class="row" style="padding-bottom:0"><span class="ic">${ic('bike', 20)}</span><span class="grow"><b>Delivery · ${m.eta}</b><span>By our delivery partner</span></span></div></div>
+      <div class="card"><p class="small" style="margin-bottom:6px">${esc(m.name)}</p>${Object.entries(st.food.items).map(([id, q]) => { const i = m.menu.find((x) => x.id === id); return `<div class="sum"><span>${q}× ${esc(i.n)}</span><span class="num">${money(i.p * q)}</span></div>`; }).join('')}</div>
+      <div class="card"><div class="sum"><span>Subtotal</span><span class="num">${money(subT)}</span></div>${disc ? `<div class="sum"><span>Deal: 20% off</span><span class="num" style="color:var(--ok)">−${money(disc)}</span></div>` : ''}<div class="sum"><span>Delivery fee</span><span class="num">${fee ? money(fee) : 'Free'}</span></div><div class="sum total"><span>Total</span><span class="num">${money(total)}</span></div></div>
+      <div class="card" style="display:flex;gap:12px;align-items:center"><span class="ic">${ic('wallet', 20)}</span><span class="grow"><b>Wallet</b><span>Balance ${money(st.bal)} · Food is paid by Wallet</span></span><span style="color:var(--ok)">${ic('check', 20, 3)}</span></div>
+      ${o ? `<button class="btn block" data-act="placefood" data-total="${total}">Place order · ${money(total)}</button>` : `<div class="notice">${ic('clock', 18)}${esc(m.name)} opens at ${hh(m.open[0])}. Checkout unlocks then.</div><button class="btn block" disabled>Place order · ${money(total)}</button>`}
+    </div>`;
+  }
+
+  function shopTab() {
+    const cats = ['All', 'Gadgets', 'Local crafts', 'Telco'];
+    const list = PRODUCTS.filter((p) => ui.cat === 'All' || p.cat === ui.cat);
+    const n = st.shopCart.reduce((a, c) => a + c.q, 0);
+    return `<div class="pagehead"><h1>Shop</h1>${n ? `<button class="btn sm" data-go="shopcart">${ic('bag', 16)}Cart · ${n}</button>` : ''}</div><div class="pad">
+      <div class="chips">${cats.map((c) => `<button class="chip ${ui.cat === c ? 'on' : ''}" data-cat="${c}">${c}</button>`).join('')}</div>
+      <div class="products">${list.map((p) => `<div class="product"><div class="pic" style="background:${p.bg}">${art(p.e, 86)}</div><div class="body"><b>${esc(p.n)}</b><span class="small" style="font-weight:500">${esc(p.by)}</span><span class="dtag">${p.del}</span><div class="buy"><span class="price num">${money(p.p)}</span><button class="add" data-add="${p.id}" aria-label="Add ${esc(p.n)}">${ic('plus', 18, 2.6)}</button></div></div></div>`).join('')}</div>
+      ${st.orders.filter((o) => o.kind === 'shop').slice(0, 1).map((o) => `<div class="card"><p class="small" style="margin-bottom:10px">Order #${o.id} · ${money(o.total)}</p>${track(o)}</div>`).join('')}
+    </div>`;
+  }
+
+  function track(o) {
+    const s = o.kind === 'food' ? [['Order confirmed', 'The kitchen has your order'], ['Preparing your food', 'Usually 10–15 min'], ['Rider on the way', 'Zito · motorbike'], ['Delivered', 'Enjoy your meal']] : [['Order placed', 'Paid with Wallet'], ['Packed by the shop', ''], ['On the way', 'Shop delivery'], ['Delivered', '']];
+    return `<div class="track">${s.map(([a, b], i) => `<div class="tstep ${i <= o.stage ? 'done' : ''} ${i === o.stage ? 'now' : ''}"><span class="dot">${i <= o.stage ? ic('check', 13, 3.2) : ''}</span><span><b>${a}</b><span>${b}</span></span></div>`).join('')}</div>`;
+  }
+
+  function dealsBody() {
+    return `<div class="pad"><div class="card" style="background:linear-gradient(135deg,var(--brand),var(--brand-deep));color:#fff;box-shadow:none"><p style="font-size:12px;font-weight:700;opacity:.8">Your points</p><p class="wc-bal num" style="color:#fff">${fmt(st.pts)}</p><p style="font-size:12.5px;opacity:.85">Earn on every payment. Double points on Shop.</p></div>
+      ${DEALS.map((d) => { const own = st.claimed.includes(d.id); return `<div class="deal"><span class="l" style="background:${d.bg}">${art(d.e, 58)}</span><span class="r"><b>${esc(d.t)}</b><span class="small" style="font-weight:500">${esc(d.s)}</span><span class="act"><span class="small" style="color:var(--brand)">${d.cost ? fmt(d.cost) + ' pts' : 'Free'}</span>${own ? '<span class="rchip" style="padding:5px 10px">Claimed</span>' : `<button class="btn sm" data-claim="${d.id}" ${st.pts < d.cost ? 'disabled' : ''}>Claim</button>`}</span></span></div>`; }).join('')}</div>`;
+  }
+
+  function walletTab() {
+    return head('Wallet', false) + `<div class="pad"><div class="card" style="background:linear-gradient(135deg,var(--brand),var(--brand-deep));color:#fff;box-shadow:none"><p style="font-size:12px;font-weight:700;opacity:.8">Wallet balance</p><p class="wc-bal num">${money(st.bal)}</p><div style="display:flex;gap:8px;margin-top:12px"><button class="btn sm" data-go="topup" style="background:#fff;color:var(--brand)">${ic('plus', 16)}Top up</button><button class="btn sm" data-go="transfer" style="background:rgba(255,255,255,.18)">${ic('send', 16)}Transfer</button></div></div>
+      <div class="card" style="padding:2px 16px">${st.tx.map(txRow).join('')}</div></div>`;
+  }
+
+  function meTab() {
+    return head('Account', false) + `<div class="pad">
+      <div class="card" style="display:flex;gap:14px;align-items:center"><span class="avatar" style="width:56px;height:56px;background:var(--brand-soft);font-size:22px">M</span><span class="grow"><b style="font-size:18px">Maria Soares</b><span>+670 7712 3456 · Prepaid</span></span></div>
+      <div class="card" style="display:flex;gap:12px;align-items:center"><span style="color:var(--ok)">${ic('shield', 26)}</span><span class="grow"><b>Identity verified</b><span>eKYC completed in under 2 minutes</span></span></div>
+      <div class="card" style="padding:2px 16px">
+        <button class="row" data-tab="wallet"><span class="ic">${ic('receipt', 20)}</span><span class="grow"><b>Transactions</b><span>${st.tx.length} this month</span></span></button>
+        <button class="row" data-go="orders"><span class="ic">${ic('bike', 20)}</span><span class="grow"><b>My orders</b><span>${st.orders.length} orders</span></span></button>
+        <button class="row" data-go="deals"><span class="ic">${ic('gift', 20)}</span><span class="grow"><b>Vouchers</b><span>${st.claimed.length} claimed</span></span></button>
+        <button class="row" data-act="console"><span class="ic">${ic('cog', 20)}</span><span class="grow"><b>Operator console</b><span>Colour, services and launch (presenter)</span></span></button>
+        <button class="row" data-act="reset"><span class="ic">${ic('refresh', 20)}</span><span class="grow"><b>Reset demo data</b><span>Balance, points and orders back to start</span></span></button>
+      </div>
+      <p class="foot">Demo app · sample data, no real money<br>Powered by [Brand] SuperApp in a Box</p></div>`;
+  }
+
+  function card(rowsHtml) { return `<div class="card" style="padding:2px 16px">${rowsHtml}</div>`; }
+  function sub() {
+    switch (ui.view) {
+      case 'merchant': return merchantPage();
+      case 'checkout': return checkoutPage();
+      case 'deals': return head('Deals') + dealsBody();
+      case 'orders': return head('My orders') + `<div class="pad">${st.orders.length ? st.orders.map((o) => `<div class="card"><p class="small" style="margin-bottom:10px">${o.kind === 'food' ? esc(o.where) : 'Shop'} · #${o.id} · ${money(o.total)}</p>${track(o)}</div>`).join('') : '<div class="card">No orders yet.</div>'}</div>`;
+      case 'mobile': return head('Add data') + `<div class="pad"><div class="card plan">${ring(st.dataLeft, st.dataTotal)}<div class="info"><p class="small">Your data</p><h3 class="num">${st.dataLeft.toFixed(1)} GB left</h3></div></div>${card(PACKS.map((p) => `<button class="row" data-pack="${p.id}"><span class="ic">${ic('signal', 20)}</span><span class="grow"><b>${p.n}</b><span>${p.d}</span></span><span class="price num">${money(p.p)}</span></button>`).join(''))}</div>`;
+      case 'bills': return head('Pay bills') + `<div class="pad"><div class="notice" style="background:var(--brand-soft);color:var(--brand)">${ic('gift', 18)}5% cashback on every bill this week</div>${card(BILLS.map((b) => { const paid = st.billsPaid.includes(b.id); return `<button class="row" data-bill="${b.id}"><span class="ic" style="background:${b.bg}">${art(b.e, 30)}</span><span class="grow"><b>${b.n}</b><span>${b.org} · ${b.acc}</span></span><span class="amt num" style="${paid ? 'color:var(--ok)' : ''}">${paid ? 'Paid' : money(b.due)}</span></button>`; }).join(''))}</div>`;
+      case 'services': return head('All services') + `<div class="pad">${card([['remit', 'globe', 'Money from abroad', 'Free to receive from family overseas'], ['donate', 'give', 'Give', 'Parish, schools and relief'], ['bills', 'bolt', 'Power and bills', 'Electricity credit, water, internet'], ['mobile', 'phone', 'Mobile', 'Data packs and credit']].map(([g, e, t, s]) => `<button class="row" data-go="${g}"><span class="ic">${art(e, 30)}</span><span class="grow"><b>${t}</b><span>${s}</span></span></button>`).join('') + `<button class="row" data-toast="Connected through each operator's government partners"><span class="ic">${art('bank', 30)}</span><span class="grow"><b>Government services</b><span>ID, passport and licence fees</span></span></button><button class="row" data-toast="Offered through a licensed insurance partner"><span class="ic">${art('shield', 30)}</span><span class="grow"><b>Insurance</b><span>Motorbike and travel cover</span></span></button><button class="row" data-toast="Find the nearest cash agent to top up or cash out"><span class="ic">${art('store', 30)}</span><span class="grow"><b>Cash agents</b><span>Top up or cash out at a kiosk</span></span></button>`)}</div>`;
+      case 'remit': return head('Money from abroad') + `<div class="pad"><div class="notice" style="background:var(--brand-soft);color:var(--brand)">${ic('gift', 18)}Free to receive. Lands in your wallet in seconds.</div><p class="small">Waiting for you</p>${card(REMIT.map((r) => { const got = st.remitIn.includes(r.id); return `<div class="row"><span class="ic" style="font-size:22px">${r.flag}</span><span class="grow"><b>${esc(r.from)} · ${esc(r.rel)}</b><span>From ${esc(r.where)}</span></span>${got ? '<span class="amt pos num">Received</span>' : `<button class="btn sm" data-remit="${r.id}">Receive ${money(r.amt)}</button>`}</div>`; }).join(''))}<p class="small" style="font-weight:500">Family abroad send through partner remittance services. You can cash out at any agent kiosk.</p></div>`;
+      case 'donate': return head('Give') + `<div class="pad">${[['church', 'Parish building fund', 'Community church project'], ['books', 'School books for Ataúro', 'Books and uniforms this term'], ['cloud', 'Flood relief', 'Emergency aid this month']].map(([e, a, b], i) => `<div class="card"><div style="display:flex;gap:12px;align-items:center;margin-bottom:12px"><span class="ic">${art(e, 30)}</span><span class="grow"><b>${a}</b><span>${b}</span></span></div><div class="chips" style="margin:0;padding:0">${[1, 5, 10, 20].map((v) => `<button class="chip" data-donate="${i}:${v}">${money(v)}</button>`).join('')}</div></div>`).join('')}</div>`;
+      case 'shopcart': { const items = st.shopCart.map((c) => ({ ...PRODUCTS.find((p) => p.id === c.id), q: c.q })); const s = items.reduce((a, x) => a + x.p * x.q, 0); const del = items.some((x) => x.del === 'Delivery by shop') ? 3 : 0; return head('Cart') + `<div class="pad">${items.length ? card(items.map((x) => `<div class="row"><span class="ic" style="background:${x.bg}">${art(x.e, 30)}</span><span class="grow"><b>${esc(x.n)}</b><span>${x.del}</span></span><span class="qty"><button data-q="${x.id}:-1" aria-label="Remove one">−</button><b class="num">${x.q}</b><button data-q="${x.id}:1" aria-label="Add one">+</button></span></div>`).join('')) + `<div class="card"><div class="sum"><span>Subtotal</span><span class="num">${money(s)}</span></div><div class="sum"><span>Shop delivery</span><span class="num">${money(del)}</span></div><div class="sum total"><span>Total</span><span class="num">${money(s + del)}</span></div><p class="small" style="margin-top:8px;font-weight:500">Earn ${Math.round((s + del) * 2)} points (double on Shop)</p></div><button class="btn block" data-act="shopcheckout" data-total="${s + del}">Pay ${money(s + del)}</button>` : '<div class="card">Your cart is empty.</div>'}</div>`; }
+      case 'scan': return head('Scan to pay') + `<div class="pad"><div class="viewfinder"><div class="frame"><span></span><span></span><span></span><span></span><div class="scanline"></div></div><p>Point at any merchant QR</p></div><p class="small">Demo: pick a nearby merchant</p>${card(QR.map((m, i) => `<button class="row" data-qr="${i}"><span class="ic">${art(m.e, 30)}</span><span class="grow"><b>${esc(m.n)}</b><span>${m.t} · QR pay</span></span></button>`).join(''))}</div>`;
+      case 'amount': return head(ui.merchant.n) + `<div class="pad"><p class="small" style="text-align:center">Enter amount</p><p class="bigamt num">$${ui.payAmt || '0'}</p><div class="keypad">${['1', '2', '3', '4', '5', '6', '7', '8', '9', '.', '0', '⌫'].map((k) => `<button data-key="${k}" aria-label="${k === '⌫' ? 'Delete' : k}">${k}</button>`).join('')}</div><button class="btn block" data-act="payqr" ${parseFloat(ui.payAmt) > 0 ? '' : 'disabled'}>Pay ${money(parseFloat(ui.payAmt) || 0)}</button></div>`;
+      case 'topup': return head('Top up') + `<div class="pad"><div class="card" style="display:flex;gap:12px;align-items:center"><span class="ic">${ic('bank', 20)}</span><span class="grow"><b>Linked bank account</b><span>Savings •••• 2290 · or cash in at any agent kiosk</span></span></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">${[10, 20, 50, 100].map((v) => `<button class="card" data-topup="${v}" style="text-align:center"><b class="price num" style="font-size:20px">${money(v)}</b></button>`).join('')}</div></div>`;
+      case 'transfer': return head('Transfer') + `<div class="pad"><p class="small">Recent contacts</p>${card([['João', '+670 7723 1180'], ['Joana', '+670 7734 4410'], ['Inan', '+670 7722 9001']].map(([n, p]) => `<button class="row" data-send="${n}"><span class="ic" style="font-weight:800">${n[0]}</span><span class="grow"><b>${n}</b><span>${p}</span></span><span class="btn sm soft">Send $10</span></button>`).join(''))}</div>`;
+      default: return '';
+    }
+  }
+
+  /* ---------- Overlays ---------- */
+  function overlay() {
+    const o = ui.overlay; if (!o) return '';
+    if (o.type === 'confirm') return `<div class="scrim" data-act="close"><div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(o.title)}"><span class="grab"></span><h2>${esc(o.title)}</h2><div class="card" style="background:var(--bg);box-shadow:none">${o.rows.map(([a, b]) => `<div class="sum"><span>${esc(a)}</span><span>${esc(b)}</span></div>`).join('')}<div class="sum total"><span>Total</span><span class="num">${money(o.amount)}</span></div></div><div class="row" style="border:0"><span class="ic">${ic('wallet', 20)}</span><span class="grow"><b>Wallet</b><span>Balance ${money(st.bal)}</span></span><span style="color:var(--ok)">${ic('check', 20, 3)}</span></div><button class="btn block" data-act="confirm">Pay ${money(o.amount)}</button></div></div>`;
+    if (o.type === 'processing') return `<div class="success" style="justify-content:center"><div class="spinner" role="status" aria-label="Processing"></div><p class="sub" style="margin:0">Processing securely…</p></div>`;
+    if (o.type === 'success') return `<div class="success" role="dialog" aria-modal="true" aria-label="${esc(o.title)}"><div class="tick">${ic('check', 46, 3)}</div><h1>${esc(o.title)}</h1><p class="sub">${esc(o.sub)}</p><div class="rchips">${o.cb ? `<span class="rchip">+${money(o.cb)} cashback</span>` : ''}${o.earned ? `<span class="rchip p">+${fmt(o.earned)} points</span>` : ''}</div>${o.rows ? `<div class="card">${o.rows.map(([a, b]) => `<div class="sum"><span>${esc(a)}</span><span>${esc(b)}</span></div>`).join('')}</div>` : ''}${o.order ? `<div class="card">${track(o.order)}</div>` : ''}<button class="btn block" data-act="done" style="margin-top:auto">Done</button></div><canvas class="confetti" id="confetti"></canvas>`;
+    if (o.type === 'console') {
+      const d = ui.draft, sw = ['#C2410C', '#A3124A', '#E2620A', '#D2483F', '#0F7F6E', '#2F4FC8'];
+      const mods = [['food', 'Food ordering'], ['shop', 'Shop'], ['deals', 'Deals and points'], ['mobile', 'Mobile plans and data'], ['bills', 'Bill payments'], ['services', 'Money from abroad, giving, government']];
+      if (ui.publishing) return `<div class="scrim"><div class="sheet"><span class="grab"></span><h2>Publishing…</h2><p class="small" style="font-weight:500">Pushing colour and services over the air. No app-store release.</p><div class="progress"><div></div></div></div></div>`;
+      return `<div class="scrim" data-act="close"><div class="sheet" role="dialog" aria-modal="true" aria-label="Operator console"><span class="grab"></span><h2>Operator console</h2><p class="small" style="font-weight:500">Configure the operator's app, then publish. Changes apply to this device.</p>
+        <div class="field"><label>1 · Brand colour</label><div class="swatches">${sw.map((c) => `<button class="swatch ${d.color === c ? 'on' : ''}" data-sw="${c}" style="background:${c}" aria-label="Colour ${c}"></button>`).join('')}</div></div>
+        <div class="field"><label>2 · Services</label><div>${mods.map(([k, l]) => `<div class="toggle"><span>${l}</span><button class="switch ${d.modules[k] ? 'on' : ''}" data-mod="${k}" role="switch" aria-checked="${d.modules[k]}" aria-label="${l}"></button></div>`).join('')}</div></div>
+        <div class="toggle" style="border:0"><span>Launched app (off shows the empty Day 0 screen)</span><button class="switch ${d.launched ? 'on' : ''}" data-mod="launched" role="switch" aria-checked="${d.launched}" aria-label="Launched"></button></div>
+        <button class="btn block" data-act="publish">${ic('send', 18)}3 · Publish</button></div></div>`;
+    }
+    return '';
+  }
+  function openConsole() { ui.draft = JSON.parse(JSON.stringify(cfg)); ui.publishing = false; ui.overlay = { type: 'console' }; render(); }
+  function toast(msg) { const t0 = $('.toast'); if (t0) t0.remove(); const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = msg; dev.appendChild(t); setTimeout(() => t.remove(), 2400); }
+  function confetti() {
+    const cv = $('#confetti'); if (!cv || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const r = dev.getBoundingClientRect(); cv.width = r.width; cv.height = r.height; const x = cv.getContext('2d');
+    const cols = [cfg.color, '#FFD23F', '#FF9A3D', '#17805F', '#3C2A8F'];
+    const bits = Array.from({ length: 90 }, () => ({ x: r.width / 2, y: r.height * .2, vx: (Math.random() - .5) * 9, vy: -Math.random() * 9 - 2, s: Math.random() * 6 + 4, c: cols[Math.floor(Math.random() * cols.length)], a: Math.random() * 6 }));
+    let f = 0; (function d() { x.clearRect(0, 0, cv.width, cv.height); bits.forEach((b) => { b.x += b.vx; b.y += b.vy; b.vy += .3; b.a += .15; x.save(); x.translate(b.x, b.y); x.rotate(b.a); x.fillStyle = b.c; x.fillRect(-b.s / 2, -b.s / 4, b.s, b.s / 2); x.restore(); }); if (++f < 110 && document.body.contains(cv)) requestAnimationFrame(d); else x.clearRect(0, 0, cv.width, cv.height); })();
+  }
+  let pending = null;
+  function askPay(title, rows, amount, run) { pending = run; ui.overlay = { type: 'confirm', title, rows, amount }; render(); }
+  function processPay(run) { ui.overlay = { type: 'processing' }; render(); setTimeout(() => { const r = run(); ui.overlay = r ? Object.assign({ type: 'success' }, r) : null; render(); if (r) confetti(); }, 900); }
+  function advance(o, steps) { steps.forEach((ms, i) => setTimeout(() => { o.stage = i + 1; persist(); if (ui.view === 'orders' || (ui.overlay && ui.overlay.order === o) || ui.tab === 'shop') render(); }, ms)); }
+  const ref = (p) => p + Math.floor(Math.random() * 900000 + 100000);
+
+  /* ---------- Events ---------- */
+  dev.addEventListener('click', (e) => {
+    const el = e.target.closest('button, [data-act]'); if (!el) return; const d = el.dataset;
+    if (d.tab) { ui.tab = d.tab; ui.view = null; ui.overlay = null; render(); return; }
+    if (d.go) { if (['food', 'shop'].includes(d.go)) { ui.tab = d.go; ui.view = null; } else { ui.view = d.go; if (d.go === 'scan') ui.payAmt = ''; } ui.overlay = null; render(); const s = $('#screen'); if (s) s.scrollTop = 0; return; }
+    if (d.toast) { toast(d.toast); return; }
+    if (d.cat) { ui.cat = d.cat; render(); return; }
+    if (d.fcat) { ui.fcat = d.fcat; render(); return; }
+    if (d.merchant) { ui.mid = d.merchant; ui.view = 'merchant'; render(); const s = $('#screen'); if (s) s.scrollTop = 0; return; }
+    if (d.fq) {
+      const [id, n] = d.fq.split(':');
+      if (st.food.m !== ui.mid) { if (foodCount() && +n > 0) toast('Started a new cart for this shop'); st.food = { m: ui.mid, items: {} }; }
+      st.food.items[id] = (st.food.items[id] || 0) + +n; if (st.food.items[id] <= 0) delete st.food.items[id];
+      if (!foodCount()) st.food = { m: null, items: {} }; persist(); render(); return;
+    }
+    if (d.add) { const c = st.shopCart.find((x) => x.id === d.add); c ? c.q++ : st.shopCart.push({ id: d.add, q: 1 }); persist(); render(); toast('Added to cart'); return; }
+    if (d.q) { const [id, n] = d.q.split(':'); const c = st.shopCart.find((x) => x.id === id); if (c) { c.q += +n; if (c.q <= 0) st.shopCart = st.shopCart.filter((x) => x.id !== id); } persist(); render(); return; }
+    if (d.fit) { ui.fitrah = Math.max(0, Math.min(12, ui.fitrah + +d.fit)); render(); return; }
+    if (d.sw) { ui.draft.color = d.sw; render(); document.documentElement.style.setProperty('--brand', d.sw); return; }
+    if (d.mod) { if (d.mod === 'launched') ui.draft.launched = !ui.draft.launched; else ui.draft.modules[d.mod] = !ui.draft.modules[d.mod]; render(); document.documentElement.style.setProperty('--brand', ui.draft.color); return; }
+    if (d.key) { let a = ui.payAmt; if (d.key === '⌫') a = a.slice(0, -1); else if (d.key === '.') { if (!a.includes('.')) a = (a || '0') + '.'; } else if (!(a.includes('.') && a.split('.')[1].length >= 2) && a.length < 7) a = a === '0' ? d.key : a + d.key; ui.payAmt = a; render(); return; }
+    if (d.qr) { ui.merchant = QR[+d.qr]; ui.payAmt = ''; ui.view = 'amount'; render(); return; }
+    if (d.claim) { const v = DEALS.find((x) => x.id === d.claim); if (st.pts < v.cost) return; st.pts -= v.cost; st.claimed.push(v.id); if (v.id === 'v2') st.vouchers.push('v2'); persist(); render(); toast('Voucher claimed: ' + v.t); return; }
+    if (d.pack) { const p = PACKS.find((x) => x.id === d.pack); askPay('Add ' + p.n, [['Pack', p.n], ['Validity', p.d]], p.p, () => { const r = charge(p.p, p.n, 'Mobile data', 'phone'); if (!r) return null; st.dataLeft = +(st.dataLeft + p.gb).toFixed(1); st.dataTotal = Math.max(st.dataTotal, Math.ceil(st.dataLeft)); persist(); return { title: p.gb >= 30 ? 'Weekend unlocked' : `+${p.gb}GB added`, sub: 'Active now on your line', earned: r.earned, rows: [['Paid', money(p.p)], ['Data left', st.dataLeft.toFixed(1) + ' GB']] }; }); return; }
+    if (d.bill) { const b = BILLS.find((x) => x.id === d.bill); if (b.id !== 'power' && st.billsPaid.includes(b.id)) { toast(b.n + ' is fully paid'); return; } askPay('Pay ' + b.n, [['Biller', b.org], ['Account', b.acc], ['Cashback', '5%']], b.due, () => { const r = charge(b.due, b.n + ' bill', 'Bills', b.e, { cashback: .05 }); if (!r) return null; if (b.id !== 'power') st.billsPaid.push(b.id); persist(); return b.id === 'power' ? { title: 'Power credit added', sub: 'Enter this token on your meter', cb: r.cb, earned: r.earned, rows: [['Paid', money(b.due)], ['Meter token', String(Math.floor(Math.random() * 9e15 + 1e15)).replace(/(\d{4})(?=\d)/g, '$1 ')]] } : { title: 'Bill paid', sub: b.org + ' has received your payment', cb: r.cb, earned: r.earned, rows: [['Paid', money(b.due)], ['Reference', ref('BL')]] }; }); return; }
+    if (d.donate) { const [i, v] = d.donate.split(':'); const nm = ['Parish building fund', 'School books for Ataúro', 'Flood relief'][i]; askPay('Donate', [['Cause', nm]], +v, () => { const r = charge(+v, nm, 'Donation', 'give'); if (!r) return null; return { title: 'Thank you', sub: 'Your donation has been received', earned: r.earned, rows: [['Donated', money(+v)], ['Receipt', 'Sent to your inbox']] }; }); return; }
+    if (d.topup) { const v = +d.topup; st.bal = +(st.bal + v).toFixed(2); addTx('Top up', 'From linked bank', v, 'bank'); persist(); ui.overlay = { type: 'success', title: money(v) + ' added', sub: 'Ready to use right away', rows: [['New balance', money(st.bal)]] }; render(); confetti(); return; }
+    if (d.remit) { const r = REMIT.find((x) => x.id === d.remit); if (st.remitIn.includes(r.id)) return; st.remitIn.push(r.id); st.bal = +(st.bal + r.amt).toFixed(2); addTx('Received from ' + r.where, 'From ' + r.from, r.amt, 'globe'); persist(); ui.overlay = { type: 'success', title: money(r.amt) + ' received', sub: 'From ' + r.from + ' in ' + r.where + ' · no fee', rows: [['New balance', money(st.bal)]] }; render(); confetti(); return; }
+    if (d.send) { const n = d.send; askPay('Send to ' + n, [['To', n], ['Fee', 'Free']], 10, () => { const r = charge(10, 'Transfer to ' + n, 'Transfer', 'money'); if (!r) return null; return { title: 'Sent to ' + n, sub: 'Money arrives instantly', rows: [['Sent', money(10)]] }; }); return; }
+    switch (d.act) {
+      case 'hide': ui.hide = !ui.hide; render(); return;
+      case 'back': ui.view = ({ amount: 'scan', checkout: 'merchant', remit: null, donate: null })[ui.view] ?? null; render(); return;
+      case 'close': if (e.target === el) { ui.overlay = null; render(); } return;
+      case 'confirm': { const run = pending; pending = null; processPay(run); return; }
+      case 'done': { const o = ui.overlay; ui.overlay = null; if (['amount', 'scan', 'checkout', 'remit', 'donate', 'topup', 'transfer', 'shopcart'].includes(ui.view)) { ui.view = o && o.order ? 'orders' : null; if (!ui.view) ui.tab = 'home'; } render(); return; }
+      case 'payqr': { const amt = parseFloat(ui.payAmt), m = ui.merchant; askPay('Pay ' + m.n, [['Merchant', m.n], ['Method', 'QR pay']], amt, () => { const r = charge(amt, m.n, 'Scan to pay', m.e); if (!r) return null; return { title: 'Paid ' + money(amt), sub: m.n + ' has been paid', earned: r.earned, rows: [['Reference', ref('QR')]] }; }); return; }
+
+      case 'placefood': { const t = +d.total, m = MERCHANTS.find((x) => x.id === st.food.m); askPay('Place order', [['From', m.name], ['Deliver to', 'Home']], t, () => { const r = charge(t, m.name, 'Food order', m.e); if (!r) return null; const o = { id: String(Math.floor(Math.random() * 9000 + 1000)), kind: 'food', where: m.name, total: t, stage: 0 }; st.orders.unshift(o); st.food = { m: null, items: {} }; persist(); advance(o, [5000, 12000, 22000]); return { title: 'Order confirmed', sub: 'Arriving in ' + m.eta, earned: r.earned, order: o }; }); return; }
+      case 'shopcheckout': { const t = +d.total; askPay('Checkout', [['Items', String(st.shopCart.reduce((a, c) => a + c.q, 0))]], t, () => { const r = charge(t, 'Shop order', 'Shop', 'bag', { rate: 2 }); if (!r) return null; const o = { id: String(Math.floor(Math.random() * 9000 + 1000)), kind: 'shop', total: t, stage: 0 }; st.orders.unshift(o); st.shopCart = []; persist(); advance(o, [6000, 15000]); return { title: 'Order placed', sub: 'The shop is packing your order', earned: r.earned, order: o }; }); return; }
+      case 'console': openConsole(); return;
+      case 'publish': ui.publishing = true; render(); setTimeout(() => { cfg = ui.draft; store.set('sapp-tl-cfg', cfg); ui.publishing = false; ui.overlay = null; ui.view = null; ui.tab = 'home'; render(); if (cfg.launched) toast('Published. The app is live.'); }, 1700); return;
+      case 'reset': st = fresh(); persist(); ui.view = null; render(); toast('Demo data reset'); return;
+    }
+  });
+  dev.addEventListener('input', (e) => { if (e.target.id === 'harta') { ui.harta = e.target.value.replace(/[^0-9.]/g, ''); const pos = e.target.selectionStart; render(); const h = $('#harta'); if (h) { h.focus(); h.setSelectionRange(pos, pos); } } });
+
+  /* Presenter: long-press the avatar, or tap the Day 0 slot 5 times, to open the console */
+  let lp, taps = 0, tt;
+  dev.addEventListener('pointerdown', (e) => { if (e.target.closest('#avatar')) lp = setTimeout(() => { lp = 'fired'; openConsole(); }, 700); });
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => dev.addEventListener(ev, () => { if (lp !== 'fired') clearTimeout(lp); }));
+  dev.addEventListener('click', (e) => { if (lp === 'fired') { lp = null; e.stopImmediatePropagation(); } }, true);
+  dev.addEventListener('click', (e) => { if (e.target.closest('#d0')) { taps++; clearTimeout(tt); tt = setTimeout(() => { taps = 0; }, 900); if (taps >= 5) { taps = 0; openConsole(); } } });
+
+  function fromHash() { const h = location.hash.slice(1); if (h !== 'console') ui.overlay = null; if (h === 'day0') cfg.launched = false; if (h === 'live') cfg.launched = true; render(); if (h === 'console') openConsole(); }
+  window.addEventListener('hashchange', fromHash);
+  function loadRemote() { return fetch('config.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).then((c) => { if (c && typeof c === 'object') cfg = Object.assign(JSON.parse(JSON.stringify(DEFAULT_CFG)), c, { modules: Object.assign({}, DEFAULT_CFG.modules, c.modules || {}) }); }).catch(() => {}); }
+  loadRemote().finally(fromHash);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') loadRemote().then(() => { if (!ui.overlay) render(); }); });
+  if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) { /* unavailable */ } }
+})();
+</script>
+</body>
+</html>
